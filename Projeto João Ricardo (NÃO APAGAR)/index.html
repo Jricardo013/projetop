@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Academia Virtual FitOnline</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+    <h1>Academia Virtual FitOnline</h1>
+    <p>Transforme seu corpo no conforto da sua casa!</p>
+</header>
+
+<nav>
+    <a href="sobre.html">Sobre</a>
+    <a href="#horarios">Horários Livres</a>
+    <a href="#personais">Personais Disponíveis</a>
+    <a href="#inscricao">Inscrição</a>
+</nav>
+
+<main>
+        <h2>Horários Livres para Treino</h2>
+        <ul>
+            <li>Segunda a Sexta: 6h às 7h</li>
+            <li>Segunda a Sexta: 12h às 13h</li>
+            <li>Segunda a Sexta: 18h às 19h</li>
+            <li>Sábados: 9h às 11h</li>
+        </ul>
+    </section>
+
+    <section id="personais">
+        <h2>Personais Trainers Disponíveis</h2>
+        <ul>
+            <li>João Silva - Especialista em musculação</li>
+            <li>Maria Oliveira - Treinamento funcional e HIIT</li>
+            <li>Carlos Santos - Reabilitação e pilates</li>
+            <li>Ana Paula - Yoga e meditação</li>
+        </ul>
+    </section>
+
+    <section id="inscricao">
+        <h2>Faça sua Inscrição</h2>
+        <form id="formInscricao" onsubmit="return validarFormulario()">
+            <label for="nome">Nome Completo:</label>
+            <input type="text" id="nome" name="nome" required />
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required />
+
+            <label for="horario">Escolha o Horário Preferido:</label>
+            <select id="horario" name="horario" required>
+                <option value="">Selecione um horário</option>
+                <option value="6h-7h">6h às 7h</option>
+                <option value="12h-13h">12h às 13h</option>
+                <option value="18h-19h">18h às 19h</option>
+                <option value="sabado-9h-11h">Sábado 9h às 11h</option>
+            </select>
+
+            <label for="personal">Personal Trainer Desejado (opcional):</label>
+            <select id="personal" name="personal">
+                <option value="">Qualquer um disponível</option>
+                <option value="joao">João Silva</option>
+                <option value="maria">Maria Oliveira</option>
+                <option value="carlos">Carlos Santos</option>
+                <option value="ana">Ana Paula</option>
+            </select>
+
+            <button type="submit">Enviar Inscrição</button>
+        </form>
+        <p id="mensagem"></p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 Academia Virtual FitOnline - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+    function validarFormulario() {
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const horario = document.getElementById('horario').value;
+
+        if (!nome || !email || !horario) {
+            alert('Por favor, preencha todos os campos obrigatórios.');
+            return false;
+        }
+
+        const mensagem = document.getElementById('mensagem');
+        mensagem.style.color = 'green';
+        mensagem.textContent = `Obrigado pela inscrição, ${nome}! Entraremos em contato pelo e-mail ${email}.`;
+        
+        document.getElementById('formInscricao').reset();
+
+        return false;
+    }
+</script>
+
+</body>
+</html>
